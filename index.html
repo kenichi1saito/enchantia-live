@@ -4,9 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enchantia Live 2.0</title>
+<title>Enchantia Live 2.1</title>
 
 <style>
+
+/* =====================================
+   CONFIGURAÇÕES VISUAIS
+===================================== */
+
 :root {
     --gold: #dfbd80;
     --cyan: #54e8d5;
@@ -17,62 +22,110 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
+    width: 100%;
+    height: 100%;
     margin: 0;
+    overflow: hidden;
+}
+
+body {
     color: white;
     background: transparent;
     font-family: Arial, sans-serif;
-    overflow: hidden;
 }
 
 .overlay {
     position: absolute;
     inset: 0;
     overflow: hidden;
+    pointer-events: none;
 }
 
-/* PAINEL SUPERIOR */
+
+/* =====================================
+   PAINEL SUPERIOR
+===================================== */
 
 .header {
     position: absolute;
     top: 0;
     height: 32%;
     width: 100%;
-    padding: 3vh 3vw 1vh;
+
+    padding: 4vh 3vw 1vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
     text-align: center;
+
     background:
         radial-gradient(
             ellipse at 50% 30%,
             #19474c,
             transparent 75%
         ),
-        linear-gradient(#080f14, #07171c);
+        linear-gradient(
+            #080f14,
+            #07171c
+        );
+
     border-bottom: 3px solid var(--gold);
     overflow: hidden;
 }
 
+
+/* BRASÃO DO ENCHANTIA */
+
 .crest {
-    width: 13vw;
-    height: 13vw;
-    margin: auto;
-    filter: drop-shadow(0 0 20px #54e8d588);
+    display: block;
+    width: 11vw;
+    height: 11vw;
+
+    flex-shrink: 0;
+
+    margin: 0 auto .5vh;
+
+    filter: drop-shadow(
+        0 0 20px #54e8d588
+    );
+
     animation: levitate 4s ease-in-out infinite;
 }
 
+
+/* LOGOTIPO */
+
 .logo {
     font-family: Georgia, serif;
-    font-size: 9vw;
+    font-size: 8vw;
     font-weight: bold;
-    color: var(--gold);
+
+    line-height: 1.1;
     letter-spacing: .3vw;
-    text-shadow: 0 3px 3px #000, 0 0 25px #d4af7055;
+
+    color: var(--gold);
+
+    text-shadow:
+        0 3px 3px #000,
+        0 0 25px #d4af7055;
 }
+
+
+/* SUBTÍTULO */
 
 .subtitle {
     color: var(--cyan);
     font-size: 2.6vw;
     letter-spacing: .4vw;
+    margin-top: .3vh;
 }
+
+
+/* CONVITE */
 
 .invite {
     margin-top: 1vh;
@@ -81,28 +134,48 @@ body {
     color: var(--gold);
 }
 
+
+/* ENDEREÇO DO SERVIDOR */
+
 .ip {
     font-size: 4.8vw;
     font-weight: bold;
     margin: .8vh 0;
 }
 
+
+/* PLATAFORMAS */
+
 .platforms {
+    position: relative;
+    z-index: 2;
+
     display: flex;
     justify-content: center;
+
+    width: 100%;
     gap: 2vw;
+
+    flex-shrink: 0;
 }
 
 .platform {
     flex: 1;
+
     background: #0a1b20;
+
     border: 2px solid #54e8d544;
-    padding: .6vh;
     border-radius: 8px;
+
+    padding: .6vh;
+
+    box-shadow:
+        inset 0 0 15px #54e8d508;
 }
 
 .platform span {
     display: block;
+
     color: var(--cyan);
     font-size: 2.8vw;
 }
@@ -111,40 +184,68 @@ body {
     font-size: 4.1vw;
 }
 
-/* JANELA TRANSPARENTE DO JOGO */
+
+/* =====================================
+   ÁREA TRANSPARENTE DO MINECRAFT
+===================================== */
 
 .game {
     position: absolute;
+
     top: 32%;
     height: 45%;
+
     width: 100%;
+
+    background: transparent;
+
     border-bottom: 3px solid var(--gold);
+
     pointer-events: none;
 }
 
-/* PAINEL INFERIOR */
+
+/* =====================================
+   PAINEL INFERIOR
+===================================== */
 
 .footer {
     position: absolute;
+
     top: 77%;
     bottom: 0;
+
     width: 100%;
-    background: linear-gradient(
-        #10292d,
-        #050b10 75%
-    );
+
+    background:
+        linear-gradient(
+            #10292d,
+            #050b10 75%
+        );
+
     padding: 1vh 3vw;
+
     overflow: hidden;
 }
 
+
+/* STATUS DO SERVIDOR */
+
 .status {
+    position: relative;
+    z-index: 2;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     padding: 1vh 3vw;
+
     border: 2px solid #54e8d544;
-    background: #07191e;
     border-radius: 10px;
+
+    background: #07191e;
+
     font-size: 3.1vw;
 }
 
@@ -152,101 +253,179 @@ body {
     display: flex;
     gap: 1.5vw;
     align-items: center;
+
     color: var(--cyan);
 }
+
+
+/* INDICADOR DE STATUS */
 
 .dot {
     width: 1.8vw;
     height: 1.8vw;
+
     border-radius: 50%;
+
     background: #b5bdc5;
+
+    flex-shrink: 0;
 }
 
 .dot.online {
     background: #54e8a0;
-    box-shadow: 0 0 15px #54e8a0;
+
+    box-shadow:
+        0 0 15px #54e8a0;
+
     animation: pulse 2s infinite;
 }
 
 .dot.offline {
     background: #ef7272;
+
+    box-shadow:
+        0 0 10px #ef727255;
 }
 
+
+/* GUIA DO AVENTUREIRO */
+
 .guide {
+    position: relative;
+    z-index: 2;
+
     text-align: center;
+
     margin-top: 1.3vh;
+
     color: var(--gold);
+
     font-size: 2.6vw;
     letter-spacing: .3vw;
 }
 
+
+/* MENSAGENS ROTATIVAS */
+
 #message {
+    position: relative;
+    z-index: 2;
+
     font-size: 4.6vw;
     font-weight: bold;
+
     text-align: center;
+
     margin-top: .7vh;
-    transition: opacity .4s;
+
+    transition:
+        opacity .4s,
+        transform .4s;
 }
 
 #detail {
+    position: relative;
+    z-index: 2;
+
     font-size: 3vw;
     text-align: center;
+
     margin-top: .5vh;
+
     color: #c0d4d4;
-    transition: opacity .4s;
+
+    transition:
+        opacity .4s,
+        transform .4s;
 }
+
+
+/* LINHA DECORATIVA */
 
 .line {
     height: 2px;
     width: 80%;
+
     margin: 1vh auto;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        var(--gold),
-        transparent
-    );
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold),
+            transparent
+        );
 }
 
-/* PARTÍCULAS */
+
+/* =====================================
+   PARTÍCULAS MÁGICAS
+===================================== */
 
 .particle {
     position: absolute;
+
     bottom: -10px;
+
     background: var(--cyan);
+
     border-radius: 50%;
-    box-shadow: 0 0 12px var(--cyan);
+
+    box-shadow:
+        0 0 12px var(--cyan);
+
     pointer-events: none;
+
     animation: float linear infinite;
 }
 
+
+/* =====================================
+   ANIMAÇÕES
+===================================== */
+
 @keyframes float {
+
     0% {
         transform: translateY(0);
         opacity: 0;
     }
+
     30% {
         opacity: .7;
     }
+
     100% {
         transform: translateY(-45vh);
         opacity: 0;
     }
+
 }
 
 @keyframes levitate {
-    0%,100% {
+
+    0%, 100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-8px);
     }
+
 }
 
 @keyframes pulse {
-    0%,100% { opacity: 1; }
-    50% { opacity: .45; }
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .45;
+    }
+
 }
+
 </style>
 </head>
 
@@ -254,48 +433,86 @@ body {
 
 <div class="overlay">
 
+    <!-- =================================
+         PAINEL SUPERIOR
+    ================================== -->
+
     <header class="header">
 
-        <!-- Brasão vetorial do Enchantia -->
+        <!-- BRASÃO VETORIAL -->
+
         <svg class="crest" viewBox="0 0 100 100">
+
             <defs>
-                <linearGradient id="shield" x2="0" y2="1">
+
+                <linearGradient
+                    id="shield"
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%"
+                >
+
                     <stop stop-color="#23585e"/>
-                    <stop offset="1" stop-color="#08191e"/>
+
+                    <stop
+                        offset="100%"
+                        stop-color="#08191e"
+                    />
+
                 </linearGradient>
+
             </defs>
+
+            <!-- Escudo -->
 
             <path
                 d="M10 8 H90 V52
                    Q85 80 50 95
                    Q15 80 10 52 Z"
+
                 fill="url(#shield)"
                 stroke="#dfbd80"
                 stroke-width="4"
             />
 
+            <!-- Castelo -->
+
             <path
                 d="M25 60 V28 H35 V38
                    H44 V20 H56 V38
                    H65 V28 H75 V60 Z"
+
                 fill="#dfbd80"
             />
 
+            <!-- Entrada do castelo -->
+
             <path
                 d="M43 60 V47 H57 V60"
+
                 fill="#163d43"
             />
+
+            <!-- Cristal mágico -->
 
             <path
                 d="M50 66 L61 77
                    L50 88 L39 77 Z"
+
                 fill="#54e8d5"
                 stroke="#c4fff6"
                 stroke-width="2"
             />
+
         </svg>
 
-        <div class="logo">ENCHANTIA</div>
+
+        <!-- IDENTIDADE DO SERVIDOR -->
+
+        <div class="logo">
+            ENCHANTIA
+        </div>
 
         <div class="subtitle">
             SUA AVENTURA COMEÇA AQUI
@@ -309,36 +526,67 @@ body {
             enx-cirion-88.enx.host
         </div>
 
+
+        <!-- PORTAS DO SERVIDOR -->
+
         <div class="platforms">
 
             <div class="platform">
+
                 <span>JAVA / PC</span>
+
                 <strong>10174</strong>
+
             </div>
 
             <div class="platform">
+
                 <span>BEDROCK / MOBILE</span>
+
                 <strong>10175</strong>
+
             </div>
 
         </div>
 
     </header>
 
+
+    <!-- =================================
+         JANELA TRANSPARENTE DO MINECRAFT
+    ================================== -->
+
     <div class="game"></div>
 
+
+    <!-- =================================
+         PAINEL INFERIOR
+    ================================== -->
+
     <footer class="footer">
+
+        <!-- STATUS DO SERVIDOR -->
 
         <div class="status">
 
             <div class="status-label">
+
                 <span class="dot" id="dot"></span>
-                <span id="status">Consultando...</span>
+
+                <span id="status">
+                    Consultando...
+                </span>
+
             </div>
 
-            <strong id="players">--</strong>
+            <strong id="players">
+                --
+            </strong>
 
         </div>
+
+
+        <!-- GUIA DO AVENTUREIRO -->
 
         <div class="guide">
             GUIA DO AVENTUREIRO
@@ -358,66 +606,114 @@ body {
 
 </div>
 
+
 <script>
 
-/* CONFIGURAÇÕES DO SERVIDOR */
+/* =====================================
+   CONFIGURAÇÕES DO SERVIDOR
+===================================== */
 
 const SERVER = "enx-cirion-88.enx.host:10174";
 
 const API = "https://api.mcsrvstat.us/3/" + SERVER;
 
-/* STATUS E JOGADORES */
+
+/* =====================================
+   STATUS E CONTADOR DE JOGADORES
+===================================== */
 
 async function updateServer() {
 
-    const status = document.getElementById("status");
-    const players = document.getElementById("players");
-    const dot = document.getElementById("dot");
+    const status =
+        document.getElementById("status");
+
+    const players =
+        document.getElementById("players");
+
+    const dot =
+        document.getElementById("dot");
 
     try {
 
         const response = await fetch(API);
 
         if (!response.ok) {
-            throw new Error("Falha na consulta");
+
+            throw new Error(
+                "Falha na consulta"
+            );
+
         }
 
         const data = await response.json();
 
         if (data.online === true) {
 
-            status.textContent = "REINO ONLINE";
+            status.textContent =
+                "REINO ONLINE";
 
-            players.textContent =
-                data.players?.online != null
-                ? data.players.online + " jogadores"
-                : "Jogadores: --";
+            const count =
+                data.players?.online;
+
+            if (typeof count === "number") {
+
+                players.textContent =
+                    count +
+                    (
+                        count === 1
+                        ? " jogador"
+                        : " jogadores"
+                    );
+
+            } else {
+
+                players.textContent =
+                    "Jogadores: --";
+
+            }
 
             dot.className = "dot online";
 
         } else {
 
-            status.textContent = "SEM RESPOSTA";
+            status.textContent =
+                "SEM RESPOSTA";
+
             players.textContent = "--";
+
             dot.className = "dot offline";
 
         }
 
     } catch (error) {
 
-        status.textContent = "STATUS INDISPONÍVEL";
+        status.textContent =
+            "STATUS INDISPONÍVEL";
+
         players.textContent = "--";
+
         dot.className = "dot";
 
+        console.error(error);
+
     }
+
 }
 
+
+/* Consultar ao carregar */
+
 updateServer();
+
+
+/* Atualizar a cada 5 minutos */
 
 setInterval(updateServer, 300000);
 
 
-/* AVISOS ROTATIVOS */
+/* =====================================
+   AVISOS ROTATIVOS DO ENCHANTIA
+===================================== */
 
 const messages = [
 
@@ -460,44 +756,80 @@ const messages = [
 
 let current = 0;
 
-const title = document.getElementById("message");
-const detail = document.getElementById("detail");
+const title =
+    document.getElementById("message");
 
-setInterval(() => {
+const detail =
+    document.getElementById("detail");
+
+
+function changeMessage() {
 
     title.style.opacity = "0";
     detail.style.opacity = "0";
 
+    title.style.transform =
+        "translateY(8px)";
+
+    detail.style.transform =
+        "translateY(8px)";
+
     setTimeout(() => {
 
-        current = (current + 1) % messages.length;
+        current =
+            (current + 1) % messages.length;
 
-        title.textContent = messages[current][0];
-        detail.textContent = messages[current][1];
+        title.textContent =
+            messages[current][0];
+
+        detail.textContent =
+            messages[current][1];
 
         title.style.opacity = "1";
         detail.style.opacity = "1";
 
+        title.style.transform =
+            "translateY(0)";
+
+        detail.style.transform =
+            "translateY(0)";
+
     }, 400);
 
-}, 6500);
+}
 
 
-/* PARTÍCULAS MÁGICAS */
+/* Alternar a cada 6,5 segundos */
 
-document.querySelectorAll(".header, .footer")
+setInterval(changeMessage, 6500);
+
+
+/* =====================================
+   GERADOR DE PARTÍCULAS MÁGICAS
+===================================== */
+
+document
+.querySelectorAll(".header, .footer")
 .forEach(panel => {
 
     for (let i = 0; i < 30; i++) {
 
-        const particle = document.createElement("div");
+        const particle =
+            document.createElement("div");
+
         particle.className = "particle";
 
-        const size = 2 + Math.random() * 4;
+        const size =
+            2 + Math.random() * 4;
 
-        particle.style.width = size + "px";
-        particle.style.height = size + "px";
-        particle.style.left = Math.random() * 100 + "%";
+        particle.style.width =
+            size + "px";
+
+        particle.style.height =
+            size + "px";
+
+        particle.style.left =
+            Math.random() * 100 + "%";
 
         particle.style.animationDuration =
             (6 + Math.random() * 10) + "s";
