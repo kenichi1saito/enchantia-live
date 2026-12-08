@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enchantia Live Overlay</title>
+
+<style>
+:root {
+    --gold: #d4af70;
+    --cyan: #54e8d5;
+    --dark: #080f14;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: transparent;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Tela vertical */
+.overlay {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* Painel superior */
+.header {
+    position: absolute;
+    top: 9%;
+    width: 100%;
+    height: 25%;
+    background: radial-gradient(
+        ellipse at center,
+        #153e43,
+        #080f14 80%
+    );
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+    padding: 1vh 3vw;
+    overflow: hidden;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 8vw;
+    font-weight: bold;
+    letter-spacing: .4vw;
+    color: var(--gold);
+    text-shadow: 0 0 25px #bca16188;
+    animation: glow 4s infinite alternate;
+}
+
+.subtitle {
+    font-size: 2.5vw;
+    letter-spacing: .5vw;
+    color: var(--cyan);
+    margin-top: .5vh;
+}
+
+.invite {
+    margin-top: 1.5vh;
+    font-size: 4vw;
+    font-weight: bold;
+    color: var(--cyan);
+}
+
+.ip {
+    margin: 1vh 0;
+    font-size: 4.6vw;
+    font-weight: bold;
+}
+
+.platforms {
+    display: flex;
+    gap: 2vw;
+}
+
+.platform {
+    flex: 1;
+    background: #ffffff08;
+    border: 2px solid #54e8d555;
+    border-radius: 12px;
+    padding: .7vh;
+}
+
+.platform span {
+    display: block;
+    font-size: 2.8vw;
+    color: var(--cyan);
+}
+
+.platform strong {
+    font-size: 4.5vw;
+}
+
+/* Área transparente para o Minecraft */
+.game {
+    position: absolute;
+    top: 34%;
+    width: 100%;
+    height: 31.640625%;
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
+}
+
+/* Painel inferior */
+.footer {
+    position: absolute;
+    top: 65.640625%;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(
+        #10252a,
+        var(--dark) 65%
+    );
+    padding: 2vh 4vw;
+}
+
+.footer-title {
+    color: var(--gold);
+    font-size: 3vw;
+    letter-spacing: .4vw;
+}
+
+#message {
+    margin-top: 1vh;
+    font-size: 4.5vw;
+    font-weight: bold;
+    transition: opacity .5s;
+}
+
+.line {
+    width: 75%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+    margin: 2vh auto;
+}
+
+/* Partículas mágicas */
+.particle {
+    position: absolute;
+    bottom: 0;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--cyan);
+    pointer-events: none;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    25% {
+        opacity: .8;
+    }
+    to {
+        transform: translateY(-35vh);
+        opacity: 0;
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #d4af7044;
+    }
+    to {
+        text-shadow: 0 0 30px #d4af7099;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <header class="header">
+
+        <div class="logo">ENCHANTIA</div>
+
+        <div class="subtitle">
+            SUA AVENTURA COMEÇA AQUI
+        </div>
+
+        <div class="invite">
+            ⚔ VENHA JOGAR COMIGO ⚔
+        </div>
+
+        <div class="ip">
+            enx-cirion-88.enx.host
+        </div>
+
+        <div class="platforms">
+            <div class="platform">
+                <span>JAVA / PC</span>
+                <strong>10174</strong>
+            </div>
+
+            <div class="platform">
+                <span>BEDROCK / MOBILE</span>
+                <strong>10175</strong>
+            </div>
+        </div>
+
+    </header>
+
+    <div class="game"></div>
+
+    <footer class="footer">
+
+        <div class="footer-title">
+            DESCUBRA O ENCHANTIA
+        </div>
+
+        <div id="message">
+            Escolha sua profissão!
+        </div>
+
+        <div class="line"></div>
+
+    </footer>
+
+</div>
+
+<script>
+// Avisos alternados automaticamente
+const messages = [
+    "Escolha sua profissão!",
+    "Evolua com o RankUP!",
+    "Proteja seu território!",
+    "Construa sua própria história!",
+    "Jogue com seus amigos!",
+    "Java e Bedrock juntos!"
+];
+
+let current = 0;
+const message = document.getElementById("message");
+
+setInterval(() => {
+    message.style.opacity = "0";
+
+    setTimeout(() => {
+        current = (current + 1) % messages.length;
+        message.textContent = messages[current];
+        message.style.opacity = "1";
+    }, 500);
+
+}, 5000);
+
+// Geração de partículas
+document.querySelectorAll(".header, .footer")
+.forEach(panel => {
+    for (let i = 0; i < 20; i++) {
+        const particle = document.createElement("div");
+
+        particle.className = "particle";
+
+        const size = 2 + Math.random() * 4;
+
+        particle.style.width = size + "px";
+        particle.style.height = size + "px";
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.animationDuration =
+            (5 + Math.random() * 8) + "s";
+
+        particle.style.animationDelay =
+            (-Math.random() * 10) + "s";
+
+        panel.appendChild(particle);
+    }
+});
+</script>
+
+</body>
+</html>
