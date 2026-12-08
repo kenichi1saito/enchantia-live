@@ -675,7 +675,7 @@ const CONFIG = {
 
     bedrockPort: 10175,
 
-    refreshInterval: 15000,
+    refreshInterval: 10000,
 
     requestTimeout: 12000,
 
@@ -746,7 +746,7 @@ async function updateServer() {
     try {
 
         const response = await fetch(
-            CONFIG.api,
+            CONFIG.api + "?t=" + Date.now(),
             {
                 cache: "no-store",
                 signal: controller.signal
