@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matty Live 1.0</title>
+
+<style>
+
+:root {
+    --gold: #dfbd80;
+    --cyan: #54e8d5;
+    --dark: #050b10;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    background: transparent;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* PAINEL SUPERIOR */
+
+.header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 26%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4vh 3vw 1vh;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #19474c,
+            transparent 75%
+        ),
+        linear-gradient(#080f14, #07171c);
+
+    border-bottom: 3px solid var(--gold);
+    overflow: hidden;
+}
+
+/* BRASÃO */
+
+.crest {
+    width: 13vw;
+    height: 13vw;
+    flex-shrink: 0;
+    margin-bottom: 1vh;
+}
+
+/* IDENTIDADE */
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 12vw;
+    font-weight: bold;
+    letter-spacing: 1vw;
+    color: var(--gold);
+    text-shadow: 0 2px 3px #000;
+}
+
+.subtitle {
+    font-size: 3vw;
+    letter-spacing: .4vw;
+    color: var(--cyan);
+    text-align: center;
+    margin-top: .5vh;
+}
+
+.live {
+    display: flex;
+    align-items: center;
+    gap: 1.5vw;
+    margin-top: 1.5vh;
+    font-size: 3vw;
+    font-weight: bold;
+    letter-spacing: .5vw;
+}
+
+.dot {
+    width: 2vw;
+    height: 2vw;
+    border-radius: 50%;
+    background: #ff5555;
+    animation: pulse 2s infinite;
+}
+
+/* ÁREA TRANSPARENTE DO JOGO */
+
+.game {
+    position: absolute;
+    top: 26%;
+    height: 51%;
+    width: 100%;
+    background: transparent;
+    border-bottom: 3px solid var(--gold);
+}
+
+/* PAINEL INFERIOR */
+
+.footer {
+    position: absolute;
+    top: 77%;
+    bottom: 0;
+    width: 100%;
+
+    background:
+        linear-gradient(
+            #10292d,
+            var(--dark) 75%
+        );
+
+    padding: 2vh 4vw;
+    text-align: center;
+    overflow: hidden;
+}
+
+.footer-title {
+    font-size: 2.8vw;
+    color: var(--gold);
+    letter-spacing: .4vw;
+}
+
+#message {
+    position: relative;
+    font-size: 4.8vw;
+    font-weight: bold;
+    margin-top: 1.3vh;
+    transition: opacity .4s;
+}
+
+#detail {
+    position: relative;
+    font-size: 3.4vw;
+    color: #c0d4d4;
+    margin-top: .8vh;
+    transition: opacity .4s;
+}
+
+/* BARRA DE PROGRESSO */
+
+.progress {
+    width: 80%;
+    height: 3px;
+    background: #ffffff15;
+    border-radius: 8px;
+    margin: 1.5vh auto;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--gold);
+    transform-origin: left;
+    animation: progress 7s linear infinite;
+}
+
+/* PARTÍCULAS LEVES */
+
+.particle {
+    position: absolute;
+    bottom: -5px;
+    background: var(--cyan);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: .5;
+    }
+
+    100% {
+        transform: translateY(-35vh);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+}
+
+@keyframes progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <header class="header">
+
+        <!-- BRASÃO DO MATTY -->
+
+        <svg class="crest" viewBox="0 0 100 100">
+
+            <path
+                d="M10 20 L50 5 L90 20
+                   V52 Q85 78 50 95
+                   Q15 78 10 52 Z"
+                fill="#10272c"
+                stroke="#dfbd80"
+                stroke-width="4"
+            />
+
+            <text
+                x="50"
+                y="67"
+                text-anchor="middle"
+                font-family="Georgia"
+                font-weight="bold"
+                font-size="57"
+                fill="#dfbd80"
+            >M</text>
+
+        </svg>
+
+        <div class="logo">MATTY</div>
+
+        <div class="subtitle">
+            CADA LIVE, UMA NOVA AVENTURA
+        </div>
+
+        <div class="live">
+            <span class="dot"></span>
+            AO VIVO
+        </div>
+
+    </header>
+
+    <!-- GAMEPLAY TRANSPARENTE -->
+
+    <div class="game"></div>
+
+    <!-- PAINEL INFERIOR -->
+
+    <footer class="footer">
+
+        <div class="footer-title">
+            FAÇA PARTE DA AVENTURA
+        </div>
+
+        <div id="message">
+            Curtiu a live? Siga o Matty!
+        </div>
+
+        <div id="detail">
+            Bora conversar no chat!
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill"></div>
+        </div>
+
+    </footer>
+
+</div>
+
+<script>
+
+/* CONFIGURAÇÕES */
+
+const CONFIG = {
+    messageInterval: 7000,
+    particlesPerPanel: 6
+};
+
+/* MENSAGENS ROTATIVAS */
+
+const messages = [
+
+    [
+        "Curtiu a live? Siga o Matty!",
+        "Bora conversar no chat!"
+    ],
+
+    [
+        "Seja bem-vindo à live!",
+        "Pegue um lugar e aproveite."
+    ],
+
+    [
+        "Deixe seu coração!",
+        "Suas curtidas ajudam muito."
+    ],
+
+    [
+        "Está gostando da aventura?",
+        "Compartilhe a live com seus amigos."
+    ],
+
+    [
+        "Obrigado pela companhia!",
+        "Você faz parte dessa aventura."
+    ],
+
+    [
+        "Qual será a próxima missão?",
+        "Deixe sua sugestão no chat."
+    ]
+
+];
+
+let current = 0;
+
+const message = document.getElementById("message");
+const detail = document.getElementById("detail");
+
+setInterval(() => {
+
+    message.style.opacity = "0";
+    detail.style.opacity = "0";
+
+    setTimeout(() => {
+
+        current = (current + 1) % messages.length;
+
+        message.textContent = messages[current][0];
+        detail.textContent = messages[current][1];
+
+        message.style.opacity = "1";
+        detail.style.opacity = "1";
+
+    }, 400);
+
+}, CONFIG.messageInterval);
+
+
+/* PARTÍCULAS OTIMIZADAS */
+
+document.querySelectorAll(".header, .footer")
+.forEach(panel => {
+
+    for (let i = 0; i < CONFIG.particlesPerPanel; i++) {
+
+        const particle = document.createElement("div");
+
+        particle.className = "particle";
+
+        const size = 2 + Math.random() * 3;
+
+        particle.style.width = size + "px";
+        particle.style.height = size + "px";
+        particle.style.left = Math.random() * 100 + "%";
+
+        particle.style.animationDuration =
+            (8 + Math.random() * 8) + "s";
+
+        particle.style.animationDelay =
+            (-Math.random() * 12) + "s";
+
+        panel.appendChild(particle);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
