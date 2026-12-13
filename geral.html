@@ -1,399 +1,69 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matty Live 1.0</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matty Live 3.4</title>
 <style>
+:root{--gold:#dfbd80;--cyan:#63e8e1;--dark:#061016;--muted:#b6cbd0}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:Arial,sans-serif;color:white}.overlay{position:absolute;left:50%;top:50%;width:min(100vw,56.25vh);height:min(100vh,177.77778vw);transform:translate(-50%,-50%);container-type:size;pointer-events:none}.header{position:absolute;inset:0 0 auto;height:32%;padding:7.5cqh 3cqw .6cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqh;background:radial-gradient(ellipse at 50% 30%,#14474d,#07151d 65%,#050b10);border-bottom:2px solid var(--gold);overflow:hidden}.brand{display:flex;align-items:center;justify-content:center;gap:2cqw;width:100%}.crest{width:13cqw;height:12cqw;flex:none}.logo{font:bold 8cqw/1 Georgia,serif;letter-spacing:.15cqw;color:var(--gold);text-shadow:0 2px #000}.tag{font-size:2.7cqw;letter-spacing:.3cqw;color:var(--cyan);text-align:center}.connect{width:100%;display:grid;gap:.55cqh}.card{position:relative;background:#0a1c24;border:1px solid var(--cyan);border-left:3px solid var(--cyan);padding:.55cqh 2cqw;text-align:center;border-radius:5px}.card.java{border-color:var(--gold)}.label{font-size:2.8cqw;font-weight:bold;letter-spacing:.2cqw;color:var(--cyan)}.java .label{color:var(--gold)}.address{font-size:4.5cqw;font-weight:bold;line-height:1.18;overflow-wrap:anywhere}.hint{font-size:2.7cqw;color:var(--muted);line-height:1.15}.bedrow{display:flex;align-items:center;justify-content:center;gap:2cqw;flex-wrap:wrap}.port{font-size:3.8cqw;color:white;font-weight:bold;white-space:nowrap}.game{position:absolute;top:32%;height:45%;width:100%;border-bottom:2px solid var(--gold)}.banner{position:absolute;top:0;width:10cqw;height:14cqw}.banner.left{left:2cqw}.banner.right{right:2cqw}.footer{position:absolute;top:77%;bottom:0;width:100%;padding:1cqh 3cqw;background:linear-gradient(#0c252e,#050b10 70%);text-align:center;overflow:hidden}.stats{display:grid;grid-template-columns:1.5fr 1fr;gap:2cqw}.stat{border:1px solid #4b8689;border-radius:5px;background:#081820;padding:.65cqh 1cqw}.stat label{display:block;color:var(--muted);font-size:2.5cqw;letter-spacing:.15cqw}.stat strong{display:block;font-size:4.2cqw;color:var(--cyan);margin-top:.25cqh}.dot{display:inline-block;width:1.6cqw;height:1.6cqw;border-radius:50%;background:#d6b36b;margin-right:1cqw}.dot.online{background:#60e69d}.dot.offline{background:#ed7777}.status{font-size:2.8cqw;color:var(--muted);margin-top:.6cqh}.guide{font-size:2.7cqw;color:var(--gold);letter-spacing:.3cqw;margin-top:1cqh}.message{font-size:4.5cqw;font-weight:bold;margin-top:.5cqh}.detail{font-size:3.2cqw;color:var(--muted);margin-top:.3cqh}.rule{height:1px;width:80%;margin:.8cqh auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 
-:root {
-    --gold: #dfbd80;
-    --cyan: #54e8d5;
-    --dark: #050b10;
-}
+/* Layout vertical: medidas relativas ao quadro 9:16, inclusive no navegador. */
+.header{height:34%;padding:3cqh 3cqw 1cqh;gap:.65cqh;justify-content:center;}
+.brand{flex:none;gap:2cqw;}
+.crest{width:11cqw;height:10cqw;}
+.logo{font-size:7.8cqw;}
+.tag{font-size:2.6cqw;}
+.connect{flex:none;gap:.65cqh;}
+.card{padding:.65cqh 2cqw;}
+.label{font-size:3cqw;line-height:1.15;}
+.address{font-size:4.6cqw;line-height:1.18;white-space:nowrap;}
+.hint{font-size:2.6cqw;line-height:1.2;}
+.bedrow{gap:.2cqh;flex-direction:column;}
+.port{font-size:4.2cqw;line-height:1.15;}
+.game{top:34%;height:43%;}
+.footer{padding:1.2cqh 3cqw;}
+.statusbar{display:flex;align-items:center;justify-content:space-between;gap:2cqw;background:#081820;border:1px solid #4b8689;border-radius:6px;padding:1cqh 2.5cqw;font-weight:bold;}
+.statusbar .state{display:flex;align-items:center;font-size:3.15cqw;color:var(--cyan);white-space:nowrap;}
+.statusbar #players{font-size:3.65cqw;color:white;white-space:nowrap;}
+.guide{margin-top:1.5cqh;}
+.message{font-size:4.7cqw;}
+.detail{font-size:3.4cqw;}
 
-* {
-    box-sizing: border-box;
-}
-
-html, body {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    overflow: hidden;
-}
-
-body {
-    background: transparent;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-.overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-/* PAINEL SUPERIOR */
-
-.header {
-    position: absolute;
-    top: 0;
-    width: 100%;
-    height: 26%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    padding: 2vh 3vw 1vh;
-
-    background:
-        radial-gradient(
-            ellipse at center,
-            #19474c,
-            transparent 75%
-        ),
-        linear-gradient(#080f14, #07171c);
-
-    border-bottom: 3px solid var(--gold);
-    overflow: hidden;
-}
-
-/* BRASÃO */
-
-.crest {
-    width: 11vw;
-    height: 11vw;
-    flex-shrink: 0;
-    margin-bottom: 1vh;
-}
-
-/* IDENTIDADE */
-
-.logo {
-    font-family: Georgia, serif;
-    font-size: 10vw;
-    line-height: 1.1;
-    font-weight: bold;
-    letter-spacing: 1vw;
-    color: var(--gold);
-    text-shadow: 0 2px 3px #000;
-}
-
-.subtitle {
-    font-size: 3vw;
-    letter-spacing: .4vw;
-    color: var(--cyan);
-    text-align: center;
-    margin-top: .5vh;
-}
-
-.live {
-    display: flex;
-    align-items: center;
-    gap: 1.5vw;
-    margin-top: 1.5vh;
-    font-size: 3vw;
-    font-weight: bold;
-    letter-spacing: .5vw;
-}
-
-.dot {
-    width: 2vw;
-    height: 2vw;
-    border-radius: 50%;
-    background: #ff5555;
-    animation: pulse 2s infinite;
-}
-
-/* ÁREA TRANSPARENTE DO JOGO */
-
-.game {
-    position: absolute;
-    top: 26%;
-    height: 51%;
-    width: 100%;
-    background: transparent;
-    border-bottom: 3px solid var(--gold);
-}
-
-/* PAINEL INFERIOR */
-
-.footer {
-    position: absolute;
-    top: 77%;
-    bottom: 0;
-    width: 100%;
-
-    background:
-        linear-gradient(
-            #10292d,
-            var(--dark) 75%
-        );
-
-    padding: 2vh 4vw;
-    text-align: center;
-    overflow: hidden;
-}
-
-.footer-title {
-    font-size: 2.8vw;
-    color: var(--gold);
-    letter-spacing: .4vw;
-}
-
-#message {
-    position: relative;
-    font-size: 4.8vw;
-    font-weight: bold;
-    margin-top: 1.3vh;
-    transition: opacity .4s;
-}
-
-#detail {
-    position: relative;
-    font-size: 3.4vw;
-    color: #c0d4d4;
-    margin-top: .8vh;
-    transition: opacity .4s;
-}
-
-/* BARRA DE PROGRESSO */
-
-.progress {
-    width: 80%;
-    height: 3px;
-    background: #ffffff15;
-    border-radius: 8px;
-    margin: 1.5vh auto;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    width: 100%;
-    background: var(--gold);
-    transform-origin: left;
-    animation: progress 7s linear infinite;
-}
-
-/* PARTÍCULAS LEVES */
-
-.particle {
-    position: absolute;
-    bottom: -5px;
-    background: var(--cyan);
-    border-radius: 50%;
-    pointer-events: none;
-    animation: float linear infinite;
-}
-
-@keyframes float {
-    0% {
-        transform: translateY(0);
-        opacity: 0;
-    }
-
-    30% {
-        opacity: .5;
-    }
-
-    100% {
-        transform: translateY(-35vh);
-        opacity: 0;
-    }
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: .35; }
-}
-
-@keyframes progress {
-    from { transform: scaleX(1); }
-    to { transform: scaleX(0); }
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="overlay">
-
-    <header class="header">
-
-        <!-- BRASÃO DO MATTY -->
-
-        <svg class="crest" viewBox="0 0 100 100">
-
-            <path
-                d="M10 20 L50 5 L90 20
-                   V52 Q85 78 50 95
-                   Q15 78 10 52 Z"
-                fill="#10272c"
-                stroke="#dfbd80"
-                stroke-width="4"
-            />
-
-            <text
-                x="50"
-                y="67"
-                text-anchor="middle"
-                font-family="Georgia"
-                font-weight="bold"
-                font-size="57"
-                fill="#dfbd80"
-            >M</text>
-
-        </svg>
-
-        <div class="logo">MATTY</div>
-
-        <div class="subtitle">
-            CADA LIVE, UMA NOVA AVENTURA
-        </div>
-
-        <div class="live">
-            <span class="dot"></span>
-            AO VIVO
-        </div>
-
-    </header>
-
-    <!-- GAMEPLAY TRANSPARENTE -->
-
-    <div class="game"></div>
-
-    <!-- PAINEL INFERIOR -->
-
-    <footer class="footer">
-
-        <div class="footer-title">
-            FAÇA PARTE DA AVENTURA
-        </div>
-
-        <div id="message">
-            Curtiu a live? Siga o Matty!
-        </div>
-
-        <div id="detail">
-            Bora conversar no chat!
-        </div>
-
-        <div class="progress">
-            <div class="progress-fill"></div>
-        </div>
-
-    </footer>
-
+/* Versão geral: identidade pessoal e mais espaço para o jogo. */
+.header{height:22%;padding:3cqh 3cqw 1cqh;gap:1.1cqh;}
+.brand{gap:3cqw;}
+.crest{width:16cqw;height:16cqw;}
+.logo{font-size:12cqw;letter-spacing:.6cqw;}
+.tag{font-size:3cqw;letter-spacing:.15cqw;}
+.livebadge{display:flex;align-items:center;gap:1.4cqw;font-size:3.5cqw;font-weight:bold;letter-spacing:.3cqw;color:var(--gold);}
+.livebadge .dot{background:#f36e79;margin:0;}
+.game{top:22%;height:55%;}
+.footer .guide{margin-top:1cqh;}
+</style></head>
+<body><div class="overlay">
+<header class="header">
+<div class="brand"><svg class="crest" viewBox="0 0 100 100" aria-hidden="true"><path d="M5 18L50 4 95 18V55Q88 80 50 96Q12 80 5 55Z" fill="#0b2932" stroke="#dfbd80" stroke-width="3"/><text x="50" y="65" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="55" fill="#dfbd80">M</text><path d="M50 72L57 80 50 88 43 80Z" fill="#63e8e1"/></svg><div><div class="logo">MATTY</div><div class="tag">CADA LIVE, UMA NOVA AVENTURA</div></div></div>
+<div class="livebadge"><span class="dot"></span> AO VIVO</div>
+</header>
+<div class="game">
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="flag" viewBox="0 0 70 100"><path d="M3 0H67V74L35 98 3 74Z" fill="#092f3b" stroke="#dfbd80" stroke-width="3"/><path d="M15 16L21 17 53 49 49 53 17 21Z M55 16L49 17 17 49 21 53 53 21Z" fill="#dfbd80"/><path d="M39 47L52 34M31 47L18 34M48 50L57 59M22 50L13 59" stroke="#dfbd80" stroke-width="5"/><path d="M35 70L41 77 35 84 29 77Z" fill="#63e8e1"/></symbol></defs></svg>
+<svg class="banner left" viewBox="0 0 70 100"><use href="#flag"/></svg><svg class="banner right" viewBox="0 0 70 100"><use href="#flag"/></svg>
 </div>
-
+<footer class="footer">
+<div class="rule"></div><div class="guide">FAÇA PARTE DA AVENTURA</div><div class="message" id="message">Seja bem-vindo à live!</div><div class="detail" id="detail">Bora conversar no chat!</div><div class="rule"></div>
+</footer>
+</div>
 <script>
-
-/* CONFIGURAÇÕES */
-
-const CONFIG = {
-    messageInterval: 7000,
-    particlesPerPanel: 6
-};
-
-/* MENSAGENS ROTATIVAS */
-
 const messages = [
-
-    [
-        "Curtiu a live? Siga o Matty!",
-        "Bora conversar no chat!"
-    ],
-
-    [
-        "Seja bem-vindo à live!",
-        "Pegue um lugar e aproveite."
-    ],
-
-    [
-        "Deixe seu coração!",
-        "Suas curtidas ajudam muito."
-    ],
-
-    [
-        "Está gostando da aventura?",
-        "Compartilhe a live com seus amigos."
-    ],
-
-    [
-        "Obrigado pela companhia!",
-        "Você faz parte dessa aventura."
-    ],
-
-    [
-        "Qual será a próxima missão?",
-        "Deixe sua sugestão no chat."
-    ]
-
+ ['Seja bem-vindo à live!', 'Bora conversar no chat!'],
+ ['Curtiu a aventura?', 'Siga o Matty e volte nas próximas lives.'],
+ ['Qual será a próxima missão?', 'Deixe sua sugestão no chat.'],
+ ['Deixe seu coração!', 'Suas curtidas ajudam muito.'],
+ ['Obrigado pela companhia!', 'Você faz parte dessa aventura.'],
+ ['Convide seus amigos!', 'Compartilhe a live com a galera.']
 ];
-
 let current = 0;
-
-const message = document.getElementById("message");
-const detail = document.getElementById("detail");
-
 setInterval(() => {
-
-    message.style.opacity = "0";
-    detail.style.opacity = "0";
-
-    setTimeout(() => {
-
-        current = (current + 1) % messages.length;
-
-        message.textContent = messages[current][0];
-        detail.textContent = messages[current][1];
-
-        message.style.opacity = "1";
-        detail.style.opacity = "1";
-
-    }, 400);
-
-}, CONFIG.messageInterval);
-
-
-/* PARTÍCULAS OTIMIZADAS */
-
-document.querySelectorAll(".header, .footer")
-.forEach(panel => {
-
-    for (let i = 0; i < CONFIG.particlesPerPanel; i++) {
-
-        const particle = document.createElement("div");
-
-        particle.className = "particle";
-
-        const size = 2 + Math.random() * 3;
-
-        particle.style.width = size + "px";
-        particle.style.height = size + "px";
-        particle.style.left = Math.random() * 100 + "%";
-
-        particle.style.animationDuration =
-            (8 + Math.random() * 8) + "s";
-
-        particle.style.animationDelay =
-            (-Math.random() * 12) + "s";
-
-        panel.appendChild(particle);
-
-    }
-
-});
-
-</script>
-
-</body>
-</html>
+ current = (current + 1) % messages.length;
+ document.getElementById('message').textContent = messages[current][0];
+ document.getElementById('detail').textContent = messages[current][1];
+}, 6500);
+</script></body></html>
