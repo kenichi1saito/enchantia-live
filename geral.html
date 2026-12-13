@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matty Live 3.5</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matty Live 3.7</title>
 <style>
 :root{--gold:#dfbd80;--cyan:#63e8e1;--dark:#061016;--muted:#b6cbd0}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:Arial,sans-serif;color:white}.overlay{position:absolute;left:50%;top:50%;width:min(100vw,56.25vh);height:min(100vh,177.77778vw);transform:translate(-50%,-50%);container-type:size;pointer-events:none}.header{position:absolute;inset:0 0 auto;height:32%;padding:7.5cqh 3cqw .6cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqh;background:radial-gradient(ellipse at 50% 30%,#14474d,#07151d 65%,#050b10);border-bottom:2px solid var(--gold);overflow:hidden}.brand{display:flex;align-items:center;justify-content:center;gap:2cqw;width:100%}.crest{width:13cqw;height:12cqw;flex:none}.logo{font:bold 8cqw/1 Georgia,serif;letter-spacing:.15cqw;color:var(--gold);text-shadow:0 2px #000}.tag{font-size:2.7cqw;letter-spacing:.3cqw;color:var(--cyan);text-align:center}.connect{width:100%;display:grid;gap:.55cqh}.card{position:relative;background:#0a1c24;border:1px solid var(--cyan);border-left:3px solid var(--cyan);padding:.55cqh 2cqw;text-align:center;border-radius:5px}.card.java{border-color:var(--gold)}.label{font-size:2.8cqw;font-weight:bold;letter-spacing:.2cqw;color:var(--cyan)}.java .label{color:var(--gold)}.address{font-size:4.5cqw;font-weight:bold;line-height:1.18;overflow-wrap:anywhere}.hint{font-size:2.7cqw;color:var(--muted);line-height:1.15}.bedrow{display:flex;align-items:center;justify-content:center;gap:2cqw;flex-wrap:wrap}.port{font-size:3.8cqw;color:white;font-weight:bold;white-space:nowrap}.game{position:absolute;top:32%;height:45%;width:100%;border-bottom:2px solid var(--gold)}.banner{position:absolute;top:0;width:10cqw;height:14cqw}.banner.left{left:2cqw}.banner.right{right:2cqw}.footer{position:absolute;top:77%;bottom:0;width:100%;padding:1cqh 3cqw;background:linear-gradient(#0c252e,#050b10 70%);text-align:center;overflow:hidden}.stats{display:grid;grid-template-columns:1.5fr 1fr;gap:2cqw}.stat{border:1px solid #4b8689;border-radius:5px;background:#081820;padding:.65cqh 1cqw}.stat label{display:block;color:var(--muted);font-size:2.5cqw;letter-spacing:.15cqw}.stat strong{display:block;font-size:4.2cqw;color:var(--cyan);margin-top:.25cqh}.dot{display:inline-block;width:1.6cqw;height:1.6cqw;border-radius:50%;background:#d6b36b;margin-right:1cqw}.dot.online{background:#60e69d}.dot.offline{background:#ed7777}.status{font-size:2.8cqw;color:var(--muted);margin-top:.6cqh}.guide{font-size:2.7cqw;color:var(--gold);letter-spacing:.3cqw;margin-top:1cqh}.message{font-size:4.5cqw;font-weight:bold;margin-top:.5cqh}.detail{font-size:3.2cqw;color:var(--muted);margin-top:.3cqh}.rule{height:1px;width:80%;margin:.8cqh auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 
@@ -50,6 +50,12 @@
 .mascot-detail{font-size:2.9cqw;color:var(--muted);margin-top:.3cqh;}
 @keyframes mascot-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-.25cqh)}}
 @media(prefers-reduced-motion:reduce){.mascot{animation:none}}
+ .mascot {
+    width: 25cqw;
+    height: 12cqh;
+    object-fit: contain;
+    flex-shrink: 0;
+}
 </style></head>
 <body><div class="overlay">
 <header class="header">
