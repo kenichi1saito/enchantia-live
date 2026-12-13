@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matty Live 3.4</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matty Live 3.5</title>
 <style>
 :root{--gold:#dfbd80;--cyan:#63e8e1;--dark:#061016;--muted:#b6cbd0}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:Arial,sans-serif;color:white}.overlay{position:absolute;left:50%;top:50%;width:min(100vw,56.25vh);height:min(100vh,177.77778vw);transform:translate(-50%,-50%);container-type:size;pointer-events:none}.header{position:absolute;inset:0 0 auto;height:32%;padding:7.5cqh 3cqw .6cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqh;background:radial-gradient(ellipse at 50% 30%,#14474d,#07151d 65%,#050b10);border-bottom:2px solid var(--gold);overflow:hidden}.brand{display:flex;align-items:center;justify-content:center;gap:2cqw;width:100%}.crest{width:13cqw;height:12cqw;flex:none}.logo{font:bold 8cqw/1 Georgia,serif;letter-spacing:.15cqw;color:var(--gold);text-shadow:0 2px #000}.tag{font-size:2.7cqw;letter-spacing:.3cqw;color:var(--cyan);text-align:center}.connect{width:100%;display:grid;gap:.55cqh}.card{position:relative;background:#0a1c24;border:1px solid var(--cyan);border-left:3px solid var(--cyan);padding:.55cqh 2cqw;text-align:center;border-radius:5px}.card.java{border-color:var(--gold)}.label{font-size:2.8cqw;font-weight:bold;letter-spacing:.2cqw;color:var(--cyan)}.java .label{color:var(--gold)}.address{font-size:4.5cqw;font-weight:bold;line-height:1.18;overflow-wrap:anywhere}.hint{font-size:2.7cqw;color:var(--muted);line-height:1.15}.bedrow{display:flex;align-items:center;justify-content:center;gap:2cqw;flex-wrap:wrap}.port{font-size:3.8cqw;color:white;font-weight:bold;white-space:nowrap}.game{position:absolute;top:32%;height:45%;width:100%;border-bottom:2px solid var(--gold)}.banner{position:absolute;top:0;width:10cqw;height:14cqw}.banner.left{left:2cqw}.banner.right{right:2cqw}.footer{position:absolute;top:77%;bottom:0;width:100%;padding:1cqh 3cqw;background:linear-gradient(#0c252e,#050b10 70%);text-align:center;overflow:hidden}.stats{display:grid;grid-template-columns:1.5fr 1fr;gap:2cqw}.stat{border:1px solid #4b8689;border-radius:5px;background:#081820;padding:.65cqh 1cqw}.stat label{display:block;color:var(--muted);font-size:2.5cqw;letter-spacing:.15cqw}.stat strong{display:block;font-size:4.2cqw;color:var(--cyan);margin-top:.25cqh}.dot{display:inline-block;width:1.6cqw;height:1.6cqw;border-radius:50%;background:#d6b36b;margin-right:1cqw}.dot.online{background:#60e69d}.dot.offline{background:#ed7777}.status{font-size:2.8cqw;color:var(--muted);margin-top:.6cqh}.guide{font-size:2.7cqw;color:var(--gold);letter-spacing:.3cqw;margin-top:1cqh}.message{font-size:4.5cqw;font-weight:bold;margin-top:.5cqh}.detail{font-size:3.2cqw;color:var(--muted);margin-top:.3cqh}.rule{height:1px;width:80%;margin:.8cqh auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 
@@ -37,6 +37,19 @@
 .livebadge .dot{background:#f36e79;margin:0;}
 .game{top:22%;height:55%;}
 .footer .guide{margin-top:1cqh;}
+
+/* Mini Matty: ocupa a faixa acima da captura, sem encobrir o gameplay. */
+.game{top:22%;height:55%;}
+.mascot-strip{position:absolute;inset:0 0 auto;height:12cqh;display:flex;align-items:center;justify-content:center;gap:3cqw;padding:0 14cqw;background:linear-gradient(110deg,#0a202a,#10242c 55%,#09151d);border-bottom:1px solid #dfbd8066;overflow:hidden;}
+.banner{z-index:2;}
+.mascot{width:23cqw;height:11.4cqh;flex:none;animation:mascot-float 4.5s ease-in-out infinite;}
+.mascot-copy{min-width:0;flex:1;line-height:1.18;}
+.mascot-kicker{font-size:2.3cqw;letter-spacing:.15cqw;color:var(--gold);font-weight:bold;}
+.mascot-kicker span{color:#eea4ca;}
+.mascot-title{font-size:4.1cqw;font-weight:bold;margin-top:.45cqh;color:#fff;}
+.mascot-detail{font-size:2.9cqw;color:var(--muted);margin-top:.3cqh;}
+@keyframes mascot-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-.25cqh)}}
+@media(prefers-reduced-motion:reduce){.mascot{animation:none}}
 </style></head>
 <body><div class="overlay">
 <header class="header">
@@ -44,6 +57,33 @@
 <div class="livebadge"><span class="dot"></span> AO VIVO</div>
 </header>
 <div class="game">
+<div class="mascot-strip">
+<svg class="mascot" viewBox="0 0 126 120" role="img" aria-label="Mini Matty em estilo chibi, com terno preto, gravata vermelha e capa rosa">
+<defs><linearGradient id="capePink" x2="1" y2="1"><stop stop-color="#f39cc9"/><stop offset="1" stop-color="#a83c80"/></linearGradient><linearGradient id="hairDark" x2="1" y2="1"><stop stop-color="#34313b"/><stop offset="1" stop-color="#100f17"/></linearGradient></defs>
+<ellipse cx="62" cy="114" rx="39" ry="5" fill="#000" opacity=".36"/>
+<!-- Capa rosa pixelada, atrás do terno -->
+<path d="M37 57L14 67 8 108 40 103 63 88 84 101 106 94 94 62Z" fill="url(#capePink)" stroke="#251822" stroke-width="2.5" stroke-linejoin="round"/>
+<g fill="#ffd1e7" opacity=".65"><path d="M17 75h7v7h-7zM24 82h7v7h-7zM14 96h7v7h-7zM92 77h7v7h-7zM85 84h7v7h-7z"/></g>
+<!-- Pernas e sapatos -->
+<g stroke="#09090e" stroke-width="2.4" stroke-linejoin="round"><path d="M43 91H61V109L40 113 35 109Z" fill="#171720"/><path d="M64 91H82L87 109 82 113 63 110Z" fill="#20202a"/></g>
+<!-- Paletó, braços e punhos -->
+<path d="M42 57L82 57 87 92 63 98 38 92Z" fill="#17171f" stroke="#08090e" stroke-width="2.4"/>
+<path d="M43 63L56 84 50 65M81 63L69 84 76 65" fill="none" stroke="#34343f" stroke-width="2"/>
+<path d="M51 59H73L63 80Z" fill="#e7e0e2"/><path d="M59 63H67L65 69 69 84 63 90 57 84 61 69Z" fill="#8b3949"/>
+<g stroke="#09090e" stroke-width="2.3" stroke-linejoin="round"><path d="M40 60L26 66 22 89 33 97 43 88Z" fill="#202029"/><path d="M83 60L97 66 104 87 94 97 83 88Z" fill="#202029"/></g>
+<path d="M23 89L33 96 30 102 20 97Z M95 92L104 86 108 94 99 101Z" fill="#b7836d" stroke="#35242a" stroke-width="1.6"/>
+<g fill="#dfbd80"><rect x="27" y="80" width="4.5" height="4.5" rx=".6"/><rect x="26" y="87" width="4.5" height="4.5" rx=".6"/><rect x="94" y="79" width="4.5" height="4.5" rx=".6"/><rect x="96" y="86" width="4.5" height="4.5" rx=".6"/></g>
+<!-- Cabeça chibi: franja preta, olhos azul-violeta, sem máscara -->
+<path d="M30 13Q60 0 92 15L99 30 92 56 78 66H46L29 56 24 34Z" fill="#bd8975" stroke="#0b0a10" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M30 36H23V48L30 51M92 37H99V48L92 51" fill="#bd8975" stroke="#38252a" stroke-width="1.5"/>
+<path d="M29 10L47 5 70 5 91 11 101 25 98 46 91 43 87 33 78 38 78 30 67 35 62 25 52 38 46 31 39 43 32 42 29 51 23 45 21 26Z" fill="url(#hairDark)" stroke="#09090e" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M29 23L43 13 60 12M71 11L88 19 94 29" fill="none" stroke="#47424a" stroke-width="2" opacity=".55"/>
+<g><path d="M37 42H53V52H37Z M70 42H86V52H70Z" fill="#f2e9ed"/><path d="M44 42H51V52H44Z M72 42H79V52H72Z" fill="#4e438f"/><path d="M45 43H48V47H45Z M73 43H76V47H73Z" fill="#a49ad8"/><path d="M37 41H53M70 41H86" stroke="#1e1926" stroke-width="2"/></g>
+<path d="M57 57Q62 60 67 57" stroke="#77504b" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</svg>
+<div class="mascot-copy"><div class="mascot-kicker"><span>✦</span> O MUNDO DO MATTY</div><div class="mascot-title" id="mascot-title">E aí, aventureiro!</div><div class="mascot-detail" id="mascot-detail">Chega mais e fica à vontade.</div></div>
+</div>
+
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="flag" viewBox="0 0 70 100"><path d="M3 0H67V74L35 98 3 74Z" fill="#092f3b" stroke="#dfbd80" stroke-width="3"/><path d="M15 16L21 17 53 49 49 53 17 21Z M55 16L49 17 17 49 21 53 53 21Z" fill="#dfbd80"/><path d="M39 47L52 34M31 47L18 34M48 50L57 59M22 50L13 59" stroke="#dfbd80" stroke-width="5"/><path d="M35 70L41 77 35 84 29 77Z" fill="#63e8e1"/></symbol></defs></svg>
 <svg class="banner left" viewBox="0 0 70 100"><use href="#flag"/></svg><svg class="banner right" viewBox="0 0 70 100"><use href="#flag"/></svg>
 </div>
@@ -60,6 +100,18 @@ const messages = [
  ['Obrigado pela companhia!', 'Você faz parte dessa aventura.'],
  ['Convide seus amigos!', 'Compartilhe a live com a galera.']
 ];
+const mascotMessages = [
+ ['E aí, aventureiro!', 'Chega mais e fica à vontade.'],
+ ['Bora jogar!', 'O que você está jogando hoje?'],
+ ['Fala comigo!', 'Manda um oi no chat.'],
+ ['Valeu pela presença!', 'A companhia faz a diferença.']
+];
+let mascotIndex = 0;
+setInterval(() => {
+ mascotIndex = (mascotIndex + 1) % mascotMessages.length;
+ document.getElementById('mascot-title').textContent = mascotMessages[mascotIndex][0];
+ document.getElementById('mascot-detail').textContent = mascotMessages[mascotIndex][1];
+}, 10000);
 let current = 0;
 setInterval(() => {
  current = (current + 1) % messages.length;
